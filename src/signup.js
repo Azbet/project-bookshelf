@@ -1,5 +1,5 @@
 const AUTH_STORAGE_KEY = "bookshelfAuthUser";
-const homeUrl = new URL("../index.html?menu=open", import.meta.url).href;
+const homeUrl = new URL("/project-bookshelf/index.html?menu=open", window.location.origin).href;
 
 const form = document.querySelector("#auth-form");
 const nameGroup = document.querySelector("#name-field-group");

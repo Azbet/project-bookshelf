@@ -1,3 +1,7 @@
+import avatarImg from './assets/avatar.jpg';
+import linkBookImg from './assets/link_book.png';
+import amazonLogoImg from './assets/amazon_logo.png';
+
 const SHOPPING_LIST_KEY = "shoppingList";
 const ITEMS_PER_PAGE = 4;
 let currentPage = 1;
@@ -68,7 +72,6 @@ function renderShoppingList() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const pageItems = list.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-  // Kartların basılması
   cardsContainer.innerHTML = pageItems
     .map((book) => {
       const id = book._id || book.id || "";
@@ -104,8 +107,8 @@ function renderShoppingList() {
             <div class="shopping-card-footer">
               <span class="shopping-card-author">${escapeHtml(author)}</span>
               <div class="shopping-card-links">
-                <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="./assets/amazon_logo.png" alt="Amazon"/></a>
-                <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="./assets/link_book.png" alt="Another Store"/></a>
+                <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="${amazonLogoImg}" alt="Amazon"/></a>
+                <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="${linkBookImg}" alt="Another Store"/></a>
               </div>
             </div>
           </div>
@@ -187,7 +190,35 @@ document
     renderShoppingList();
   });
 
+  function syncShoppingListAvatars() {
+  let user = null;
+  try {
+    const raw = localStorage.getItem("bookshelfAuthUser");
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed?.loggedIn) user = parsed;
+  } catch {
+    user = null;
+  }
+
+  const desktopAvatar = document.querySelector("#desktop-user-avatar");
+  const mobileAvatar = document.querySelector("#menu-user-avatar");
+
+  [desktopAvatar, mobileAvatar].forEach((img) => {
+    if (!img) return;
+    if (!user) {
+      img.removeAttribute("src");
+      img.hidden = true;
+      return;
+    }
+    const safeCustom =
+      user.avatar && /^https?:\/\//i.test(user.avatar) ? user.avatar : "";
+    img.src = safeCustom || avatarImg;
+    img.hidden = false;
+  });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   updateShoppingListCount();
+  syncShoppingListAvatars();
   renderShoppingList();
 });

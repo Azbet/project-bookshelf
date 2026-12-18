@@ -5,6 +5,10 @@ import {
   fetchBookById,
 } from "./api.js";
 
+import avatarImg from './assets/avatar.jpg';
+import linkBookImg from './assets/link_book.png';
+import amazonLogoImg from './assets/amazon_logo.png';
+
 const DEFAULT_CATEGORY = "All Categories";
 const SHOPPING_LIST_KEY = "shoppingList";
 
@@ -16,7 +20,7 @@ const mobileMenu = document.querySelector("#mobile-menu");
 const themeToggle = document.querySelector("#theme-toggle");
 const modal = document.querySelector("#book-modal");
 const modalContent = document.querySelector("#modal-content");
-const SIGNUP_PAGE_URL = "./src/signup.html";
+const SIGNUP_PAGE_URL = "./signup.html";
 const AUTH_STORAGE_KEY = "bookshelfAuthUser";
 
 function getAuthUser() {
@@ -47,8 +51,7 @@ function setAuthUser(userData) {
 }
 
 function getAvatarFallbackUrl() {
-  const isInsideSrc = window.location.pathname.includes("/src/");
-  return isInsideSrc ? "./assets/avatar.jpg" : "./src/assets/avatar.jpg";
+  return avatarImg;
 }
 
 function syncMobileMenuAuthState() {
@@ -76,6 +79,9 @@ function syncMobileMenuAuthState() {
   if (mobileAvatarEl) {
     if (isLoggedIn && user?.avatar) {
       mobileAvatarEl.src = getSafeUrl(user.avatar);
+      mobileAvatarEl.hidden = false;
+    } else if (isLoggedIn) {
+      mobileAvatarEl.src = getAvatarFallbackUrl();
       mobileAvatarEl.hidden = false;
     } else {
       mobileAvatarEl.removeAttribute("src");
@@ -425,7 +431,7 @@ function renderBookModal(book) {
 
   </p><p class="modal-book-description">${escapeHtml(description)}
 
-  </p><div class="modal-buy-links"><a href="${storeUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="./src/assets/amazon_logo.png" alt="Amazon" /></a><a href="${storeUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link" aria-label="Open book store"><img src="./src/assets/link_book.png" alt="Store" /></a></div></div></div><div class="modal-action-area"><button type="button" id="add-to-shopping-list-btn" class="modal-add-btn ${isInList ? "is-added" : ""}" data-id="${escapeHtml(id)}">${isInList ? "REMOVE FROM THE SHOPPING LIST" : "ADD TO SHOPPING LIST"}
+  </p><div class="modal-buy-links"><a href="${storeUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link"><img src="${amazonLogoImg}" alt="Amazon" /></a><a href="${storeUrl}" target="_blank" rel="noopener noreferrer" class="modal-store-link" aria-label="Open book store"><img src="${linkBookImg}" alt="Store" /></a></div></div></div><div class="modal-action-area"><button type="button" id="add-to-shopping-list-btn" class="modal-add-btn ${isInList ? "is-added" : ""}" data-id="${escapeHtml(id)}">${isInList ? "REMOVE FROM THE SHOPPING LIST" : "ADD TO SHOPPING LIST"}
 
   </button><p id="modal-added-notice" class="modal-added-notice"${isInList ? "" : "hidden"}>Congratulations ! You have added the book to the shopping list. To delete,
   press "Remove from the shopping list" . </p></div>`;
@@ -472,10 +478,7 @@ categoryListEl?.addEventListener("click", (event) => {
 document.querySelectorAll(".nav-link").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    window.location.href = new URL(
-      "./shopping-list.html",
-      import.meta.url,
-    ).href;
+    window.location.href = '/project-bookshelf/shopping-list.html';
   });
 });
 
