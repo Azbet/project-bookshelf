@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <a href="./" class="logo">
+        <span class="logo-icon"
+          ><img src="./src/assets/logo.png" alt="Bookshelf Logo"
+        /></span>
+        <span class="logo-text">Bookshelf</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="./" class="desktop-nav-btn active">HOME</a>
+        <a href="#shopping-list" class="desktop-nav-link nav-link">
+          SHOPPING LIST
+          <span class="shopping-bag-icon" aria-hidden="true">
+            <img src="./src/assets/shopping-bag.png" alt="Shopping bag" />
+          </span>
+        </a>
+      </nav>
+
+      <div class="nav-controls">
+        <label class="theme-switch" aria-label="Toggle dark theme">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="slider round"></span>
+        </label>
+
+        <a
+          href="./src/signup.html"
+          id="desktop-guest-profile"
+          class="desktop-guest-btn"
+          aria-label="Sign up or log in"
+        >
+          <span>Sign up</span>
+          <span class="desktop-signup-arrow" aria-hidden="true"
+            ><img src="./src/assets/arrow-narrow-right.png" alt="Sign up arrow"
+          /></span>
+        </a>
+
+        <div id="desktop-auth-profile" class="desktop-auth-wrap" hidden>
+          <button
+            type="button"
+            id="desktop-user-menu-btn"
+            class="desktop-user-pill"
+            aria-expanded="false"
+          >
+            <img
+              src="./src/assets/avatar.jpg"
+              alt="User Avatar"
+              class="desktop-user-avatar"
+              id="desktop-user-avatar"
+            />
+            <span id="desktop-username"></span>
+            <span aria-hidden="true"
+              ><img src="./src/assets/arrow-down.png" alt="Dropdown arrow"
+            /></span>
+          </button>
+
+          <div id="desktop-user-dropdown" class="desktop-user-dropdown" hidden>
+            <button
+              type="button"
+              id="desktop-logout-btn"
+              class="desktop-dropdown-logout"
+            >
+              Log out
+              <img
+                src="./src/assets/arrow-narrow-right.png"
+                alt="Log Out arrow"
+                class="desktop-logout-arrow"
+              />
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="menu-toggle-btn"
+          id="menu-toggle"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="icon-burger"
+            ><img src="./src/assets/burger menu.png" alt="Hamburger"
+          /></span>
+          <span class="icon-close"
+            ><img src="./src/assets/x-close.png" alt="Close"
+          /></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu">
+      <div id="guest-menu-view" class="guest-menu-view">
+        <a
+          href="./src/signup.html"
+          id="menu-signup-btn"
+          class="menu-signup-btn"
+        >
+          <span>Sign up</span>
+          <span class="signup-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+
+      <div id="auth-menu-view" class="auth-menu-view" hidden>
+        <div class="user-profile">
+          <img
+            id="menu-user-avatar"
+            class="avatar-img"
+            alt="User Avatar"
+            hidden
+          />
+          <span class="username" id="menu-username"></span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="./" class="nav-btn active">HOME</a></li>
+          <li>
+            <a href="#shopping-list" class="nav-link">
+              SHOPPING LIST
+              <span class="shopping-bag-icon" aria-hidden="true"
+                ><img src="./src/assets/shopping-bag.png" alt="Shopping Bag"
+              /></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="logout-wrapper">
+          <button type="button" id="logout-btn" class="logout-btn">
+            Log out
+            <span class="arrow-icon"
+              ><img
+                src="./src/assets/arrow-narrow-right.png"
+                alt="Log Out arrow"
+            /></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-book-grid">
+        <div class="book-card card-1"></div>
+        <div class="book-card card-2"></div>
+        <div class="book-card card-3"></div>
+        <div class="book-card card-4"></div>
+        <div class="book-card card-5"></div>
+        <div class="book-card card-6"></div>
+        <div class="book-card card-7"></div>
+        <div class="book-card card-8"></div>
+        <div class="book-card card-9"></div>
+        <div class="book-card card-10"></div>
+        <div class="book-card card-11"></div>
+        <div class="book-card card-12"></div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <aside class="categories-section">
+        <ul class="category-list" id="category-list"></ul>
+      </aside>
+
+      <section class="support-ukraine-card">
+        <div class="support-header">
+          <h3>Support Ukraine</h3>
+          <span class="ukraine-symbol"
+            ><img src="./src/assets/Ukraine.svg" alt="Ukraine"
+          /></span>
+        </div>
+        <ol id="support-list" class="support-ukraine-list">
+          <li>
+            <span class="num">01</span
+            ><span class="charity"
+              ><img
+                src="./src/assets/SaveTheChildren.svg"
+                alt="Save the Children"
+            /></span>
+          </li>
+          <li>
+            <span class="num">02</span
+            ><span class="charity"
+              ><img src="./src/assets/ProjectHope.svg" alt="Project Hope"
+            /></span>
+          </li>
+          <li>
+            <span class="num">03</span
+            ><span class="charity"
+              ><img src="./src/assets/İnternational.svg" alt="International"
+            /></span>
+          </li>
+          <li>
+            <span class="num">04</span
+            ><span class="charity"
+              ><img src="./src/assets/razom.svg" alt="Razom"
+            /></span>
+          </li>
+          <li>
+            <span class="num">05</span
+            ><span class="charity"
+              ><img
+                src="./src/assets/ActionAgainstHunger.svg"
+                alt="Action Against Hunger"
+            /></span>
+          </li>
+          <li>
+            <span class="num">06</span
+            ><span class="charity"
+              ><img
+                src="./src/assets/CahrityFoundation.svg"
+                alt="Charity Foundation"
+            /></span>
+          </li>
+          <li>
+            <span class="num">07</span
+            ><span class="charity"
+              ><img
+                src="./src/assets/medecins.svg"
+                alt="Médecins Sans Frontières"
+            /></span>
+          </li>
+          <li>
+            <span class="num">08</span
+            ><span class="charity"
+              ><img src="./src/assets/WorldVision.svg" alt="World Vision"
+            /></span>
+          </li>
+          <li>
+            <span class="num">09</span
+            ><span class="charity"
+              ><img src="./src/assets/United.svg" alt="United"
+            /></span>
+          </li>
+        </ol>
+        <button
+          class="scroll-down-btn"
+          id="support-scroll-btn"
+          aria-label="Scroll Down"
+          data-direction="down"
+        >
+          <span class="support-scroll-icon"
+            ><img id="arrow" src="./src/assets/arrow.png" alt="scroll"
+          /></span>
+        </button>
+      </section>
+
+      <section class="bestsellers-section" id="shopping-list">
+        <h1 class="main-title">
+          <span id="category-name-text">Best Sellers</span>
+          <span class="accent-text">Books</span>
+        </h1>
+        <div id="books-grid"></div>
+      </section>
+    </main>
+
+    <div id="book-modal" class="book-modal" hidden>
+      <button
+        type="button"
+        class="book-modal-backdrop"
+        data-modal-close
+        aria-label="Close book details"
+      ></button>
+      <div
+        class="book-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-book-title"
+      >
+        <button
+          type="button"
+          class="book-modal-close"
+          data-modal-close
+          aria-label="Close"
+        >
+          <img src="./src/assets/x-close.png" alt="Close" />
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="scroll-top-btn"
+      class="scroll-top-btn"
+      aria-label="Scroll to top"
+      hidden
+    >
+      <img src="./src/assets/arrow-up.png" alt="Scroll to top" />
+    </button>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
