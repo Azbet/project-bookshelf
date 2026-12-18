@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf</title>
+    <script type="module" crossorigin src="/project-bookshelf/assets/signup-Qhy2Jq4G.js"></script>
+    <link rel="modulepreload" crossorigin href="/project-bookshelf/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="/project-bookshelf/assets/signup-CPi6ZCHH.css">
+  </head>
+
+  <body>
+    <main class="auth-page">
+      <section class="auth-card" aria-label="Authentication">
+        <a href="./index.html" class="auth-close-btn" aria-label="Back to home"
+          ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAPpJREFUeAHtldEJgzAQhpP4Ij6pi3QFN2k3MU5QupHdoN2gE4hv5i29Ky0UyfUuB33LB2KIXj4u5CfGFAqZVNSHtm1PdV0fQgh3k4GqDou6rov4wNhL6/q+9191x9Q/jlvEWjtKpCiLMY7cf8kthe24NU2Dw+EtHWCbLMzPEhmM/bquF7EQ2bbtKpESsolalxRKpLkyVvhLCnNDruxVb4RANyMumvomlSFshx/2nWpkCBuLHVY4RyLukMoZFxmVMHUanXOzEeY0S0gdfWlOs4RczjTSSivTSpNCvC3gdeZkjPSRuqLYWEhztizLBCJvtGCX1J32j7pCgeQJLb/f2f6/IsUAAAAASUVORK5CYII=" alt="Close"
+        /></a>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <div class="auth-field" id="name-field-group">
+            <input
+              type="text"
+              id="auth-name"
+              name="name"
+              class="auth-input"
+              placeholder="NAME"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="auth-field">
+            <input
+              type="email"
+              id="auth-email"
+              name="email"
+              class="auth-input auth-input--with-icon"
+              placeholder="EMAIL"
+              autocomplete="email"
+              required
+            />
+            <span class="auth-icon" aria-hidden="true"
+              ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAVCAYAAABYHP4bAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAgpJREFUeAGtVu1xgkAQ3WP8H7SBkAqCHUAHpgJNBSEVgBWoFcQOklQgqUBTgdiAUIHkPdlzGMVJDOzMzd2ut/t2bz/QCMgFOY4TlWU5ButJeyqMMR+Hw2FaFEVGgSEIhCucfemeCjgfAmzT00gIkmGfYP/GD4W0IPjuw/kYxxH2d+wPpt/vr3HwARLA/pd0SLCdExe2h47okyGyCTzxpCOCrajGPjr2xGdjrnBhJC2IziKSFWzNyFq5U7uzwfL4poPBYCb/IDoJfaYiwGKe0wugPM+HuJTwjOgieLX961OycuHcXBPPnKRYD1jZBRBpv99PeQHHTKMjWPILSMAooPciVTlHKKrwvHKdc0U2GKKjN3PyLFNWZlN0GgV70NMohtBfNDnkyBWCwiuMLJVlXxBsrFH4BNcoSJlGkV2zdxUI3ibawMxZSvsEZm9owo9NLlXSPYCzYt2bgBQkVpCE3mJ/VsOuyud8Ki7KAR5o1F4jEjwsuWr80srsU9UJsvtzz7V3tqp3qlbsb9ZOr3bZ1fIMpKqeUdNIgmzXIMugHqq+r40fStPTafUEUg3X8Na5RzDqSdWkbI011umLYOzgU96CZNKCEM0MIKdZx4HNiDZdgpDYGrYPlXY9CBasGDAeJngMb7r4VNzB5nE4w/6SzhsyKOeYZSwdk/bfE8eRsUItyc7+M2ClsP9pBT8h5y3rCXwpgQAAAABJRU5ErkJggg==" alt="Email"
+            /></span>
+          </div>
+
+          <div class="auth-field">
+            <input
+              type="password"
+              id="auth-password"
+              name="password"
+              class="auth-input auth-input--with-icon"
+              placeholder="PASSWORD"
+              autocomplete="current-password"
+              required
+            />
+            <span class="auth-icon" aria-hidden="true"
+              ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAAXCAYAAADgKtSgAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW1JREFUeAHdVbFRw0AQvBOJQ8kRoagAlWAq8NCBCImACiw6oANwSGR3IJegDqwO9KEjid3h7NEwkvw2cuKdufnT//3+63/vXuUIwjCcqeoCbsJPmINtmqZZO+eWQ3N1gDQE6QrurHey6ldd129YxHWNBwMTcyN22GUGi6uqUrR3sCf0l2hTtCs5BdPpNIuiqIFt8QNxVwz7Oc44+AtfbmlNmg/F8T5sE5X4oDVh6xPf2kjyd6zrzKkIwXkW4gHEbcy99yaXX8n9C4FcEAed86zRzCFBnh39svXL/QSqjI0tlraE7MsDOaWHQX85HQG43rFApthxitU/rfMDjddF9oClIjWuR0opNym9yAgAz6vx5WoJEGKlqK9GnEjOmkROR/KGnawbMhL2nBeV4hWQ8yJkZJC8ND+REWCZThQBnyp6TKTWwDmkob23+4Rcq+mST9ooOzcUIH+42QGTyeQ7CIIdOrjQrZyP0krIMxPyB2CcnFAwRB6VAAAAAElFTkSuQmCC" alt="Password"
+            /></span>
+          </div>
+
+          <p id="auth-error" class="auth-error" role="alert" hidden></p>
+
+          <button type="submit" id="auth-submit-btn" class="auth-submit-btn">
+            SIGN UP
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          <button
+            type="button"
+            id="mode-signup-btn"
+            class="auth-mode-btn is-active"
+          >
+            SIGN UP
+          </button>
+          <button type="button" id="mode-signin-btn" class="auth-mode-btn">
+            SIGN IN
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
