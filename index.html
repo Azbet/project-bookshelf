@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf</title>
+    <script type="module" crossorigin src="/project-bookshelf/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="/project-bookshelf/assets/main-fvJk_e9L.js"></script>
+    <link rel="stylesheet" crossorigin href="/project-bookshelf/assets/main-W9aitX0-.css">
+  </head>
+
+  <body>
+    <header class="navbar">
+      <a href="./" class="logo">
+        <span class="logo-icon"
+          ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAARxJREFUeAG11T1Lw0Acx/HfJVHjIr4EJ1dHR1+Ai2JnJwUn8Q2IQt+Eg4OLuCgK4m63Th27dOnWoYWWFnIN5Xq9/9CShtBc7t/7woU88skD5ISU8klr/QxPCVr4RMRyxRcishvN//H3z1t6AUZHxyGuH+LVdpQ9eHK6Mxr253ipT+GaWL9nBPkTzs53cfcYY1tFRTsJGfQ02i0Fm7odhWSi7QHq6mYP/bo0T7OPsu4vJwYoPhZsurDxNzPfQ4JTUHYCFykFuIgVwEGsAVekEuCCVAaqIk5AFSQCI0JYwEfzADZ9vab4NKMo51eUjX4rNTOKYr2iPELlf5BrgFKqEYYhXKvdxvh9Tw/NKmvSKo2m3yRJNA34aonAZ4QsAGrzhTSeP5gZAAAAAElFTkSuQmCC" alt="Bookshelf Logo"
+        /></span>
+        <span class="logo-text">Bookshelf</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="./" class="desktop-nav-btn active">HOME</a>
+        <a href="#shopping-list" class="desktop-nav-link nav-link">
+          SHOPPING LIST
+          <span class="shopping-bag-icon" aria-hidden="true">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAARCAYAAADtyJ2fAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKxJREFUeAHlUtsNwjAQu1QdoBuQDegGsAEjABswAkyAmKAjMAJs0m5ANwg2GKnkJ6f+1pJj5WLnoZxZhpRSCz7SFz14thJgiuBLvCtInErBq4w7zRtt0peCHVOlGlHzPdCoeSPz9IS8NoLHCsP2t+gAfS24Nr2p81wVcpB/X2c7XsCno2Z/wRDCABlKNaKymVhKkJ0Qnf6VdJw2thef1gsc2BGQjeNE3u7Gv30DzMrBvSzAbHoAAAAASUVORK5CYII=" alt="Shopping bag" />
+          </span>
+        </a>
+      </nav>
+
+      <div class="nav-controls">
+        <label class="theme-switch" aria-label="Toggle dark theme">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="slider round"></span>
+        </label>
+
+        <a
+          href="./src/signup.html"
+          id="desktop-guest-profile"
+          class="desktop-guest-btn"
+          aria-label="Sign up or log in"
+        >
+          <span>Sign up</span>
+          <span class="desktop-signup-arrow" aria-hidden="true"
+            ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKJJREFUeAGlkjsOwjAQRGeNRE2FKCg4AjVUlkLOww3iG8B9QKJKaLkBDQWfJrUpNl4ppa2sk1dZtuZZs1pggHdTHL9N+XzVh23s3UAFb+bALSYZFKx21zMROxAWMQlBye9eVMzkwGg9YNf7yyNLkJKQDEg6IpdeYjicxjLz/zarwqcuXRhoJb/Dwy5tqDAlLPcqQSqsEsgmGtApFhZ0m5gICx1T6VmKTbXBKgAAAABJRU5ErkJggg==" alt="Sign up arrow"
+          /></span>
+        </a>
+
+        <div id="desktop-auth-profile" class="desktop-auth-wrap" hidden>
+          <button
+            type="button"
+            id="desktop-user-menu-btn"
+            class="desktop-user-pill"
+            aria-expanded="false"
+          >
+            <img
+              src="/project-bookshelf/assets/avatar-PlDVCYVL.jpg"
+              alt="User Avatar"
+              class="desktop-user-avatar"
+              id="desktop-user-avatar"
+            />
+            <span id="desktop-username"></span>
+            <span aria-hidden="true"
+              ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAICAYAAADJEc7MAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFZJREFUeAGVz1sJACAMheETwQhGMIJNjGIUbWQEIxhhbrAHEbzsh4EgH2wgoky2Oo+HxI9qRgodT/uAAXuK+wUlnJI1DjjjlazDM0xowVFRgTW5+fY/AXuC66NIldmsAAAAAElFTkSuQmCC" alt="Dropdown arrow"
+            /></span>
+          </button>
+
+          <div id="desktop-user-dropdown" class="desktop-user-dropdown" hidden>
+            <button
+              type="button"
+              id="desktop-logout-btn"
+              class="desktop-dropdown-logout"
+            >
+              Log out
+              <img
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKJJREFUeAGlkjsOwjAQRGeNRE2FKCg4AjVUlkLOww3iG8B9QKJKaLkBDQWfJrUpNl4ppa2sk1dZtuZZs1pggHdTHL9N+XzVh23s3UAFb+bALSYZFKx21zMROxAWMQlBye9eVMzkwGg9YNf7yyNLkJKQDEg6IpdeYjicxjLz/zarwqcuXRhoJb/Dwy5tqDAlLPcqQSqsEsgmGtApFhZ0m5gICx1T6VmKTbXBKgAAAABJRU5ErkJggg=="
+                alt="Log Out arrow"
+                class="desktop-logout-arrow"
+              />
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="menu-toggle-btn"
+          id="menu-toggle"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="icon-burger"
+            ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKVJREFUeAHtlcEJwzAMRb9KB/AI3Sh0A6/QCUo36AZtN+gIGSEjZALjCexIB4MJhBwiQ0L0Ll/GxjLoywIMY+9QCZxznog+aEDO2ccYfxJfYChD9ULqiO30XK9xafNaJ9MwDRvkz3LHWkJ5GR/+YjsDTk3d+DeWJ9rwKkaqa9ixaTwawN7oWUaJ523RiUCZ8q2dA/VpwXe8QwiPpX31aZFSgmEcmwkCtS28YB3/pAAAAABJRU5ErkJggg==" alt="Hamburger"
+          /></span>
+          <span class="icon-close"
+            ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAPpJREFUeAHtldEJgzAQhpP4Ij6pi3QFN2k3MU5QupHdoN2gE4hv5i29Ky0UyfUuB33LB2KIXj4u5CfGFAqZVNSHtm1PdV0fQgh3k4GqDou6rov4wNhL6/q+9191x9Q/jlvEWjtKpCiLMY7cf8kthe24NU2Dw+EtHWCbLMzPEhmM/bquF7EQ2bbtKpESsolalxRKpLkyVvhLCnNDruxVb4RANyMumvomlSFshx/2nWpkCBuLHVY4RyLukMoZFxmVMHUanXOzEeY0S0gdfWlOs4RczjTSSivTSpNCvC3gdeZkjPSRuqLYWEhztizLBCJvtGCX1J32j7pCgeQJLb/f2f6/IsUAAAAASUVORK5CYII=" alt="Close"
+          /></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu">
+      <div id="guest-menu-view" class="guest-menu-view">
+        <a
+          href="./src/signup.html"
+          id="menu-signup-btn"
+          class="menu-signup-btn"
+        >
+          <span>Sign up</span>
+          <span class="signup-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+
+      <div id="auth-menu-view" class="auth-menu-view" hidden>
+        <div class="user-profile">
+          <img
+            id="menu-user-avatar"
+            class="avatar-img"
+            alt="User Avatar"
+            hidden
+          />
+          <span class="username" id="menu-username"></span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="./" class="nav-btn active">HOME</a></li>
+          <li>
+            <a href="#shopping-list" class="nav-link">
+              SHOPPING LIST
+              <span class="shopping-bag-icon" aria-hidden="true"
+                ><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAARCAYAAADtyJ2fAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKxJREFUeAHlUtsNwjAQu1QdoBuQDegGsAEjABswAkyAmKAjMAJs0m5ANwg2GKnkJ6f+1pJj5WLnoZxZhpRSCz7SFz14thJgiuBLvCtInErBq4w7zRtt0peCHVOlGlHzPdCoeSPz9IS8NoLHCsP2t+gAfS24Nr2p81wVcpB/X2c7XsCno2Z/wRDCABlKNaKymVhKkJ0Qnf6VdJw2thef1gsc2BGQjeNE3u7Gv30DzMrBvSzAbHoAAAAASUVORK5CYII=" alt="Shopping Bag"
+              /></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="logout-wrapper">
+          <button type="button" id="logout-btn" class="logout-btn">
+            Log out
+            <span class="arrow-icon"
+              ><img
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKJJREFUeAGlkjsOwjAQRGeNRE2FKCg4AjVUlkLOww3iG8B9QKJKaLkBDQWfJrUpNl4ppa2sk1dZtuZZs1pggHdTHL9N+XzVh23s3UAFb+bALSYZFKx21zMROxAWMQlBye9eVMzkwGg9YNf7yyNLkJKQDEg6IpdeYjicxjLz/zarwqcuXRhoJb/Dwy5tqDAlLPcqQSqsEsgmGtApFhZ0m5gICx1T6VmKTbXBKgAAAABJRU5ErkJggg=="
+                alt="Log Out arrow"
+            /></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-book-grid">
+        <div class="book-card card-1"></div>
+        <div class="book-card card-2"></div>
+        <div class="book-card card-3"></div>
+        <div class="book-card card-4"></div>
+        <div class="book-card card-5"></div>
+        <div class="book-card card-6"></div>
+        <div class="book-card card-7"></div>
+        <div class="book-card card-8"></div>
+        <div class="book-card card-9"></div>
+        <div class="book-card card-10"></div>
+        <div class="book-card card-11"></div>
+        <div class="book-card card-12"></div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <aside class="categories-section">
+        <ul class="category-list" id="category-list"></ul>
+      </aside>
+
+      <section class="support-ukraine-card">
+        <div class="support-header">
+          <h3>Support Ukraine</h3>
+          <span class="ukraine-symbol"
+            ><img src="data:image/svg+xml,%3csvg%20width='20'%20height='32'%20viewBox='0%200%2020%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M9.00548%2030.8877C7.26703%2029.6252%206.0141%2027.7313%205.59123%2025.5369H0V2.41992C2.99139%203.86285%205.1527%207.01926%205.38763%2010.2959L6.23336%2016.7891L5.82615%2016.744C4.93344%2016.744%204.15035%2017.5557%204.15035%2018.3523C4.15035%2019.1038%204.7455%2019.7351%205.52858%2019.9004L6.54659%2020.1259C8.2224%2017.0747%209.17776%2014.0836%209.17776%2011.1527C9.17776%208.50728%208.81754%205.86191%208.75489%203.15641C8.75489%201.95397%209.24041%200.85674%2010.0078%200C10.7909%200.85674%2011.2608%201.95397%2011.2608%203.15641C11.2608%205.86191%2010.8379%208.50728%2010.8379%2011.1527C10.8379%2014.0836%2011.7933%2017.0747%2013.4691%2020.1259L14.4871%2019.9004C15.2702%2019.7351%2015.8653%2019.0888%2015.8653%2018.3523C15.8653%2017.5406%2015.0822%2016.744%2014.1895%2016.744L13.7666%2016.8041L14.6124%2010.3109C15.0352%207.03429%2017.0086%203.86285%2020%202.43495V25.5519H14.4244C14.0016%2027.7313%2012.8113%2029.7003%2011.0102%2030.9028C10.5873%2031.1884%2010.2271%2031.5341%209.99217%2032C9.77291%2031.5341%209.41269%2031.1884%209.00548%2030.8877ZM2.64683%2017.5557C2.88175%2016.6989%203.53955%2015.9474%204.38528%2015.4814L3.72749%2010.1306C3.49256%208.46219%202.77212%206.97417%201.69146%205.75669V17.5406H2.64683V17.5557ZM5.46593%2023.9286C5.46593%2023.117%205.59123%2022.3805%205.76351%2021.6289L4.98042%2021.4486C3.83712%2021.1029%202.9444%2020.2461%202.64683%2019.1489H1.69146V23.9286H5.46593ZM9.17776%2023.9286C9.17776%2022.9516%208.39467%2022.0949%207.37666%2021.9746C7.20438%2022.6059%207.07909%2023.2372%207.07909%2023.9286H9.17776ZM9.17776%2025.5519H7.31402C7.61159%2026.8145%208.26938%2027.9718%209.17776%2028.9488V25.5519ZM11.8089%2020.5467C11.0885%2019.2842%2010.4307%2017.9615%2010.0078%2016.5787C9.58496%2017.9615%208.92717%2019.2842%208.20673%2020.5467C8.92717%2020.7121%209.52232%2021.178%2010.0078%2021.7041C10.4933%2021.178%2011.0885%2020.7121%2011.8089%2020.5467ZM12.9522%2023.9286C12.9522%2023.2372%2012.8269%2022.6059%2012.6547%2021.9746C11.6366%2022.0949%2010.8536%2022.9516%2010.8536%2023.9286H12.9522ZM12.7173%2025.5519H10.8536V28.9488C11.7619%2027.9568%2012.4197%2026.8145%2012.7173%2025.5519ZM18.3399%2023.9286V19.1489H17.3845C17.0869%2020.2461%2016.1785%2021.1029%2015.0509%2021.4486L14.2678%2021.6289C14.4401%2022.3805%2014.5654%2023.117%2014.5654%2023.9286H18.3399ZM18.3399%2017.5557V5.75669C17.2592%206.95914%2016.4761%208.46219%2016.3038%2010.1306L15.646%2015.4814C16.4918%2015.9474%2017.1496%2016.6839%2017.3845%2017.5557H18.3399Z'%20fill='white'/%3e%3c/svg%3e" alt="Ukraine"
+          /></span>
+        </div>
+        <ol id="support-list" class="support-ukraine-list">
+          <li>
+            <span class="num">01</span
+            ><span class="charity"
+              ><img
+                src="/project-bookshelf/assets/SaveTheChildren-cZdE0ycV.svg"
+                alt="Save the Children"
+            /></span>
+          </li>
+          <li>
+            <span class="num">02</span
+            ><span class="charity"
+              ><img src="/project-bookshelf/assets/ProjectHope-d5E7CO27.svg" alt="Project Hope"
+            /></span>
+          </li>
+          <li>
+            <span class="num">03</span
+            ><span class="charity"
+              ><img src="/project-bookshelf/assets/%C4%B0nternational-DQ36EnRm.svg" alt="International"
+            /></span>
+          </li>
+          <li>
+            <span class="num">04</span
+            ><span class="charity"
+              ><img src="/project-bookshelf/assets/razom-CTsLXZYK.svg" alt="Razom"
+            /></span>
+          </li>
+          <li>
+            <span class="num">05</span
+            ><span class="charity"
+              ><img
+                src="/project-bookshelf/assets/ActionAgainstHunger-BKuNXpmw.svg"
+                alt="Action Against Hunger"
+            /></span>
+          </li>
+          <li>
+            <span class="num">06</span
+            ><span class="charity"
+              ><img
+                src="/project-bookshelf/assets/CahrityFoundation-VDKY6nIN.svg"
+                alt="Charity Foundation"
+            /></span>
+          </li>
+          <li>
+            <span class="num">07</span
+            ><span class="charity"
+              ><img
+                src="/project-bookshelf/assets/medecins-DExrefvv.svg"
+                alt="Médecins Sans Frontières"
+            /></span>
+          </li>
+          <li>
+            <span class="num">08</span
+            ><span class="charity"
+              ><img src="/project-bookshelf/assets/WorldVision-CgGY7rh_.svg" alt="World Vision"
+            /></span>
+          </li>
+          <li>
+            <span class="num">09</span
+            ><span class="charity"
+              ><img src="/project-bookshelf/assets/United-CfhzCycL.svg" alt="United"
+            /></span>
+          </li>
+        </ol>
+        <button
+          class="scroll-down-btn"
+          id="support-scroll-btn"
+          aria-label="Scroll Down"
+          data-direction="down"
+        >
+          <span class="support-scroll-icon"
+            ><img id="arrow" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAHCAYAAADTcMcaAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKZJREFUeAF9zrENwjAQBdB/lwLRpSNlGADkDRADIMIGMAIjMAErMEICA2QFSx4gdKEjHRJSfDiKIogh/MKS/f1OR+v5rQBQET+WqZ5WGEiiylgs5RBcuTncmxI7zhNVhH8BEAugmYLRBiA9BD8BhE5nE+2pLe6h2KcrRLmr7lb1QWYmu+Y/vSf2Yc31IbDB0Qc99AO28cAX6rKalVsGLywkvZgo8/sX4wNaRtGwiRsAAAAASUVORK5CYII=" alt="scroll"
+          /></span>
+        </button>
+      </section>
+
+      <section class="bestsellers-section" id="shopping-list">
+        <h1 class="main-title">
+          <span id="category-name-text">Best Sellers</span>
+          <span class="accent-text">Books</span>
+        </h1>
+        <div id="books-grid"></div>
+      </section>
+    </main>
+
+    <div id="book-modal" class="book-modal" hidden>
+      <button
+        type="button"
+        class="book-modal-backdrop"
+        data-modal-close
+        aria-label="Close book details"
+      ></button>
+      <div
+        class="book-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-book-title"
+      >
+        <button
+          type="button"
+          class="book-modal-close"
+          data-modal-close
+          aria-label="Close"
+        >
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAPpJREFUeAHtldEJgzAQhpP4Ij6pi3QFN2k3MU5QupHdoN2gE4hv5i29Ky0UyfUuB33LB2KIXj4u5CfGFAqZVNSHtm1PdV0fQgh3k4GqDou6rov4wNhL6/q+9191x9Q/jlvEWjtKpCiLMY7cf8kthe24NU2Dw+EtHWCbLMzPEhmM/bquF7EQ2bbtKpESsolalxRKpLkyVvhLCnNDruxVb4RANyMumvomlSFshx/2nWpkCBuLHVY4RyLukMoZFxmVMHUanXOzEeY0S0gdfWlOs4RczjTSSivTSpNCvC3gdeZkjPSRuqLYWEhztizLBCJvtGCX1J32j7pCgeQJLb/f2f6/IsUAAAAASUVORK5CYII=" alt="Close" />
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="scroll-top-btn"
+      class="scroll-top-btn"
+      aria-label="Scroll to top"
+      hidden
+    >
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAALCAYAAACd1bY6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGRJREFUeAGlzFENwCAMRdFKmYRJmZPNwXA0KZOABCQ8SuCDEKAtvOT+tMkhEgbAIc/RzioIW2AHWgMbyHMXF8xgBzrK/TSBI6j660AJUoNaSASt0AR8aAUagCEdXu6zQg34c3cEQmBGUR63kpEAAAAASUVORK5CYII=" alt="Scroll to top" />
+    </button>
+
+  </body>
+</html>
